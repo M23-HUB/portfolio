@@ -22,7 +22,7 @@
 			iframe { margin-bottom: 15px; }
 			iframe.chat { width: 100%; height: 800px; }
 			.demo { margin-bottom: 2em; }
-			.demo img { display: block; width: 100%; max-width: 700px; margin: 0 auto 1.5em; }
+			.demo img { display: block; width: 100%; max-width: 900px; margin: 0 auto 1.5em; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; }
 			.demo button { height: auto; white-space: normal; }
 			iframe.dashboard { width: 100%; max-width: 1140px; height: auto; aspect-ratio: 16 / 9; }
 		</style>
@@ -116,6 +116,7 @@
 										that sets what it may share. Feel free to try it.</p>									
 								</header>
 								<div class="demo">
+										<img src="assets/css/images/preview-twin.jpg" alt="Preview of the Digital Twin chatbot" />
 										<button type="button" class="button" data-title="Digital Twin" data-class="chat" data-src="https://ai-twin-jra7oni4avvnpyscm6ef2z.streamlit.app/?embed=true">Start the chatbot</button>
 									</div>
 							</section>
@@ -169,7 +170,7 @@
 									   metrics to identify the most successful approach.</p> -->
 								</header>
 								<div class="demo">
-										<img src="assets/css/images/preview-sales.png" alt="Chart of weekly revenue by sales method" />
+										<img src="assets/css/images/preview-sales.jpg" alt="Preview of the sales dashboard" />
 										<button type="button" class="button" data-title="Sales Dashboard" data-class="dashboard" data-src="https://app.powerbi.com/view?r=eyJrIjoiYmFjMzg0ZjQtODRhOC00MmNhLWI1YjktZTFiMTJhYTJhMTAxIiwidCI6IjE0YmFiZGFlLTBmNDQtNDg0Ny1iMDQwLTBmOGQ2NDQ1NTJmNSIsImMiOjl9">Open live dashboard</button>
 									</div>
 								<footer class="major">
@@ -188,6 +189,7 @@
 									   but possesses the spending power to make satellite access not just a necessity, but a viable reality.</p>		
 								</header>
 								<div class="demo">
+										<img src="assets/css/images/preview-internet.jpg" alt="Preview of the internet access dashboard" />
 										<button type="button" class="button" data-title="World Internet Access Data Report" data-class="dashboard" data-src="https://app.powerbi.com/view?r=eyJrIjoiYjVhMWQwOWItNDNiYi00N2Q3LTljY2YtZDg0NzU2NzY2YzliIiwidCI6IjE0YmFiZGFlLTBmNDQtNDg0Ny1iMDQwLTBmOGQ2NDQ1NTJmNSIsImMiOjl9&pageName=6924687d7a4f5833e121">Open live dashboard</button>
 									</div>
 								<footer class="major"> 
@@ -207,6 +209,7 @@
 										investment decisions.</p>		
 								</header>
 								<div class="demo">
+										<img src="assets/css/images/preview-tech.jpg" alt="Preview of the tech stock dashboard" />
 										<button type="button" class="button" data-title="Tech Stock Dashboard" data-class="chat" data-src="https://tech-stock-uzawmjtsfvrqj3e9tmcewh.streamlit.app/?embed=true">Open live dashboard</button>
 									</div>
 								<p><a href="https://tech-stock-uzawmjtsfvrqj3e9tmcewh.streamlit.app/" target="_blank" rel="noopener">Open it full screen</a></p>
@@ -255,6 +258,8 @@
 
 	<script>
 			document.querySelectorAll('.demo button').forEach(function (button) {
+				var picture = button.parentNode.querySelector('img');
+				if (picture) picture.addEventListener('click', function () { button.click(); });
 				button.addEventListener('click', function () {
 					var frame = document.createElement('iframe');
 					frame.title = button.dataset.title;
